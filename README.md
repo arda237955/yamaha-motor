@@ -7,7 +7,7 @@
 Daha önce C# Windows Forms masaüstü uygulaması (`YamahaWebTasarim`) olarak tasarlanan Yamaha Motor vitrini, **MBLP213 Web Programlama** final rubriğine uygun biçimde modern, çok sayfalı ve mobil uyumlu (responsive) bir web uygulamasına dönüştürülmüştür. Kullanıcılar 6 farklı segmentteki **18 Yamaha motosiklet modelini** inceleyebilir, ehliyet sınıfına göre model önerisi alabilir, garaj/karşılaştırma listesi oluşturabilir ve test sürüşü talebi gönderebilir.
 
 ## Canlı Site (GitHub Pages)
-- **Canlı Demo:** `https://KULLANICI-ADINIZ.github.io/yamaha-motor-vitrin/` *(GitHub Pages açıldıktan sonra kendi bağlantınızla güncelleyin)*
+- **Canlı Demo:** `https://arda237955.github.io/yamaha-motor/` *(GitHub Pages açıldıktan sonra kendi bağlantınızla güncelleyin)*
 
 ## Öne Çıkan Özellikler
 - **4 Sayfalı Semantik HTML5 Yapısı:** `index.html`, `urunler.html`, `hakkimizda.html`, `iletisim.html` (`header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `footer`).
