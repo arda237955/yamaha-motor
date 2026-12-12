@@ -43,11 +43,10 @@ yamaha-motor-vitrin/
 ```
 
 ## Ekran Görüntüleri
-*(Canlı siteye aldıktan sonra masaüstü ve mobil ekran görüntülerini `images/` klasörüne ekleyip aşağıdaki satırları güncelleyin.)*
+<img src="images/resim1.jpg" alt="Ana Sayfa Masaüstü" width="650">
 
-
-![Ana Sayfa Masaüstü](images/resim1.jpg)
-![Modeller Mobil](images/mobil.jpeg)
+### Mobil Görünümü
+<img src="images/mobil.jpeg" alt="Modeller Mobil" width="260">
 
 
 ## Ne Yapmak İstedim, Hangi Zorlukla Karşılaştım, Nasıl Çözdüm?
