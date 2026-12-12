@@ -1,4 +1,4 @@
-# Yamaha Motor Türkiye Vitrini (`yamaha-motor-vitrin`)
+# Yamaha Motor Türkiye Vitrini (`yamaha-motor`)
 
 **Ders:** MBLP213 Web Programlama (2026–2027 Güz Dönem Sonu Projesi)  
 **Kurum:** T.C. İstanbul Arel Üniversitesi — Bilgisayar Programcılığı Programı
