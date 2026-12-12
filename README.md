@@ -45,10 +45,10 @@ yamaha-motor-vitrin/
 ## Ekran Görüntüleri
 *(Canlı siteye aldıktan sonra masaüstü ve mobil ekran görüntülerini `images/` klasörüne ekleyip aşağıdaki satırları güncelleyin.)*
 
-```markdown
+
 ![Ana Sayfa Masaüstü](images/resim1.jpg)
 ![Modeller Mobil](images/mobil.jpeg)
-```
+
 
 ## Ne Yapmak İstedim, Hangi Zorlukla Karşılaştım, Nasıl Çözdüm?
 - **Ne yapmak istedim?** Önceki C# Windows Forms projemdeki 18 Yamaha modelini, tema renklerini ve marka metinlerini koruyarak tarayıcıda ve mobilde hızlı çalışan tam etkileşimli bir web vitrinine dönüştürmek istedim.
