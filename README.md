@@ -46,8 +46,8 @@ yamaha-motor-vitrin/
 *(Canlı siteye aldıktan sonra masaüstü ve mobil ekran görüntülerini `images/` klasörüne ekleyip aşağıdaki satırları güncelleyin.)*
 
 ```markdown
-![Ana Sayfa Masaüstü](images/ekran-masaustu.png)
-![Modeller Mobil](images/ekran-mobil.png)
+![Ana Sayfa Masaüstü](images/resşm1.jpg)
+![Modeller Mobil](images/ekran-mobil.jpg)
 ```
 
 ## Ne Yapmak İstedim, Hangi Zorlukla Karşılaştım, Nasıl Çözdüm?
