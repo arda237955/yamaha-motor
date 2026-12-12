@@ -1,0 +1,1218 @@
+/* =========================================================
+   Yamaha Motor Vitrin — Harici Stil Dosyasi (css/style.css)
+   ThemeHelper.cs renk paleti (#1a1a1a, #e60012, #0f1e41)
+   Flexbox, CSS Grid, Koyu/Aydinlik Tema ve Responsive Tasarim
+   ========================================================= */
+
+:root {
+  /* Varsayilan: Yamaha Koyu Tema */
+  --bg-body: #1c1d21;
+  --bg-surface: #25272d;
+  --bg-surface-2: #2f323a;
+  --bg-nav: rgba(20, 21, 24, 0.95);
+  --text-main: #f5f7fa;
+  --text-muted: #b4bac6;
+  --border-color: #383c46;
+  --yamaha-red: #e60012;
+  --yamaha-red-hover: #c4000f;
+  --yamaha-red-soft: rgba(230, 0, 18, 0.14);
+  --yamaha-blue: #0f1e41;
+  --yamaha-blue-light: #1e3a7a;
+  --accent-orange: #ff8c00;
+  --success: #2ea043;
+  --warning: #e3a008;
+  --danger: #f85149;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --transition: 0.24s ease;
+  --max-width: 1220px;
+}
+
+/* Aydinlik (Light) Tema */
+[data-theme="light"] {
+  --bg-body: #f4f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #eef0f4;
+  --bg-nav: rgba(255, 255, 255, 0.96);
+  --text-main: #181a1f;
+  --text-muted: #525866;
+  --border-color: #d7dce4;
+  --yamaha-red-soft: rgba(230, 0, 18, 0.09);
+  --shadow: 0 10px 26px rgba(15, 30, 65, 0.08);
+}
+
+/* Temel Sifirlama */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Klavye Erisilebilirligi */
+:focus-visible {
+  outline: 2px solid var(--yamaha-red);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================================
+   UST MENU (HEADER & NAVBAR)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--yamaha-red);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 74px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  line-height: 1.1;
+}
+
+.brand-text span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 6px;
+}
+
+.nav-links a {
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-main);
+  background-color: var(--yamaha-red-soft);
+}
+
+.nav-links a.active {
+  color: var(--yamaha-red);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.icon-btn:hover {
+  border-color: var(--yamaha-red);
+  transform: translateY(-1px);
+}
+
+.badge-count {
+  background-color: var(--yamaha-red);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle {
+  display: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* =========================================================
+   BUTONLAR & BOLUMLER
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.94rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--yamaha-red);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--yamaha-red-hover);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background-color: #141518;
+  color: #ffffff;
+  border-color: #3a3f4a;
+}
+
+.btn-dark:hover {
+  border-color: var(--yamaha-red);
+  background-color: #20232a;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  border-color: var(--yamaha-red);
+  color: var(--yamaha-red);
+}
+
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 0.84rem;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+.section-alt {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin-top: 6px;
+  max-width: 680px;
+}
+
+/* =========================================================
+   HERO BANNER (ANA SAYFA — anasayfa-banner.jpg)
+   ========================================================= */
+.hero-banner {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  background-color: #101216;
+  background-image:
+    linear-gradient(95deg, rgba(12, 14, 18, 0.9) 0%, rgba(15, 30, 65, 0.72) 52%, rgba(12, 14, 18, 0.48) 100%),
+    url("../images/anasayfa-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--border-color);
+  padding: 64px 0;
+}
+
+.hero-content {
+  max-width: 680px;
+  color: #ffffff;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(230, 0, 18, 0.22);
+  border: 1px solid rgba(230, 0, 18, 0.65);
+  color: #ffd5d8;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.8px;
+  margin-bottom: 16px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+
+.hero-content h1 span {
+  color: var(--yamaha-red);
+}
+
+.hero-content p {
+  font-size: 1.04rem;
+  color: #dde3ec;
+  margin-bottom: 26px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.stat-item span {
+  font-size: 0.84rem;
+  color: #cfd6e3;
+}
+
+/* =========================================================
+   KATEGORI SERIDI
+   ========================================================= */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.category-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px 14px;
+  text-align: center;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--yamaha-red);
+}
+
+.category-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--yamaha-red);
+  background-color: var(--yamaha-red-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.category-card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.category-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   FILTRE CUBUGU VE MOTOR KARTLARI (18 MODEL)
+   ========================================================= */
+.filters-bar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.filters-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+}
+
+.filter-select {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface-2);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.pill-btn.active,
+.pill-btn:hover {
+  background-color: var(--yamaha-red);
+  border-color: var(--yamaha-red);
+  color: #ffffff;
+}
+
+.results-info {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.motor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 22px;
+}
+
+/* Yamaha Kart Stili (ThemeHelper: lacivert aksan + temiz beyaz gorsel alani) */
+.motor-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.motor-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--yamaha-red);
+  box-shadow: var(--shadow);
+}
+
+.motor-media {
+  position: relative;
+  background-color: #ffffff;
+  height: 195px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 3px solid var(--yamaha-blue);
+}
+
+.motor-media img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.motor-card:hover .motor-media img {
+  transform: scale(1.05);
+}
+
+.cc-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--yamaha-blue);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #1f2937;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.fav-btn:hover {
+  transform: scale(1.08);
+}
+
+.fav-btn.active {
+  background-color: var(--yamaha-red);
+  border-color: var(--yamaha-red);
+  color: #ffffff;
+}
+
+.motor-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.motor-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.motor-cat {
+  color: var(--yamaha-red);
+}
+
+.motor-license {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.motor-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.motor-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.motor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.motor-price {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.motor-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* =========================================================
+   ETKILESIMLI MODEL ONERICI ARACI (ANA SAYFA)
+   ========================================================= */
+.finder-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.finder-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.finder-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.finder-result {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 22px;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.finder-match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.finder-match-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+}
+
+/* =========================================================
+   HAKKIMIZDA & ILETISIM SAYFALARI
+   ========================================================= */
+.page-banner {
+  background: linear-gradient(120deg, var(--yamaha-blue) 0%, #1a1d24 100%);
+  color: #ffffff;
+  border-bottom: 2px solid var(--yamaha-red);
+  padding: 46px 0;
+}
+
+.page-banner h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 8px;
+}
+
+.page-banner p {
+  color: #d6dde8;
+  max-width: 740px;
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.about-photo {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.about-photo img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.about-photo figcaption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.info-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.info-card h3 {
+  margin-bottom: 10px;
+  color: var(--accent-orange);
+}
+
+[data-theme="light"] .info-card h3 {
+  color: var(--yamaha-red);
+}
+
+.info-card p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.slogan-quote {
+  background: linear-gradient(135deg, var(--yamaha-blue) 0%, #1d222c 100%);
+  color: #ffffff;
+  border-left: 5px solid var(--yamaha-red);
+  border-radius: var(--radius);
+  padding: 28px;
+  font-size: 1.08rem;
+  font-style: italic;
+}
+
+.slogan-quote strong {
+  display: block;
+  font-style: normal;
+  font-size: 1.35rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+/* Akordeon */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accordion-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.accordion-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 20px;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.accordion-content {
+  display: none;
+  padding: 14px 20px 18px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+}
+
+.accordion-item.open .accordion-content {
+  display: block;
+}
+
+/* Iletisim Formu & Harita */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.form-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  transition: border-color var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--yamaha-red);
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger);
+}
+
+.form-control.is-valid {
+  border-color: var(--success);
+}
+
+.error-msg {
+  display: block;
+  color: var(--danger);
+  font-size: 0.82rem;
+  margin-top: 4px;
+  min-height: 18px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.checkbox-row input {
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--yamaha-red);
+}
+
+.form-feedback {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  display: none;
+}
+
+.form-feedback.success {
+  display: block;
+  background-color: rgba(46, 160, 67, 0.16);
+  border: 1px solid var(--success);
+  color: #7ee787;
+}
+
+[data-theme="light"] .form-feedback.success {
+  color: #166534;
+}
+
+.form-feedback.error {
+  display: block;
+  background-color: rgba(248, 81, 73, 0.14);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.map-frame {
+  width: 100%;
+  height: 250px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-top: 14px;
+}
+
+.saved-requests {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.request-item {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+
+/* =========================================================
+   GARAJIM CEKMECESI (DRAWER) & MODEL DETAY MODALI
+   ========================================================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  z-index: 200;
+  display: none;
+}
+
+.overlay.open {
+  display: block;
+}
+
+.garage-drawer {
+  position: fixed;
+  top: 0;
+  right: -430px;
+  width: 100%;
+  max-width: 410px;
+  height: 100vh;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-color);
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.3s ease;
+}
+
+.garage-drawer.open {
+  right: 0;
+}
+
+.drawer-header,
+.drawer-footer {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-footer {
+  border-bottom: none;
+  border-top: 1px solid var(--border-color);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.garage-item {
+  display: flex;
+  gap: 12px;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  align-items: center;
+}
+
+.garage-item img {
+  width: 72px;
+  height: 54px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.garage-item-info {
+  flex: 1;
+  font-size: 0.88rem;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: calc(100% - 32px);
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  z-index: 260;
+  display: none;
+  box-shadow: var(--shadow);
+}
+
+.modal.open {
+  display: block;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.close-btn {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background-color: #141518;
+  color: #ffffff;
+  border: 1px solid var(--yamaha-red);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 300;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================================
+   ALT BILGI (FOOTER)
+   ========================================================= */
+.site-footer {
+  background-color: #18191d;
+  color: #e2e6ee;
+  border-top: 2px solid var(--yamaha-red);
+  padding: 44px 0 24px;
+  margin-top: 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+
+.footer-col h4 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #a9b2c1;
+  font-size: 0.9rem;
+}
+
+.footer-col a:hover {
+  color: var(--yamaha-red);
+}
+
+.footer-bottom {
+  padding-top: 18px;
+  border-top: 1px solid #2d313a;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: #9ba4b4;
+}
+
+/* =========================================================
+   RESPONSIVE MEDYA SORGULARI (TABLET & TELEFON)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .finder-box,
+  .about-hero,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid,
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 20px;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero-banner {
+    min-height: 410px;
+    padding: 44px 0;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .finder-row,
+  .info-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yamaha Motor Türkiye Vitrini — Supersport, Hyper Naked, Heritage, Sport Touring, Adventure ve Street kategorilerinde 18 motosiklet modeli.">
+  <title>Yamaha Motor Türkiye | Ana Sayfa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Yamaha Motor Vitrin logosu">
+        <div class="brand-text">
+          <strong>YAMAHA</strong>
+          <span>Motor Türkiye Vitrini</span>
+        </div>
+      </a>
+
+      <nav aria-label="Ana gezinme menüsü">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="urunler.html">Modeller (18)</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Tema değiştir">☀️ Aydınlık</button>
+        <button type="button" class="icon-btn" id="garage-open-btn" aria-label="Garaj listesini aç">
+          🏍️ Garajım <span class="badge-count" id="garage-count">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner (anasayfa-banner.jpg) -->
+    <section class="hero-banner">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge">REVS YOUR HEART · 1955'TEN BUGÜNE</span>
+          <h1>Yamaha Motor <span>Dünyasını</span> Keşfet.</h1>
+          <p>
+            1955 yılında Genichi Kawakami tarafından Japonya'da kurulan Yamaha Motor, ilk modeli YA-1'den MotoGP DNA'lı YZF-R1 ve tork canavarı MT serisine kadar mühendislik tutkusuyla yola devam ediyor.
+          </p>
+          <div class="hero-buttons">
+            <a href="urunler.html" class="btn btn-primary">Tüm Modelleri İncele (18)</a>
+            <a href="#model-onerici" class="btn btn-dark">Bana Uygun Yamaha'yı Bul</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>18</strong>
+              <span>Motosiklet Modeli</span>
+            </div>
+            <div class="stat-item">
+              <strong>6</strong>
+              <span>Farklı Segment</span>
+            </div>
+            <div class="stat-item">
+              <strong>125–998 cc</strong>
+              <span>Motor Hacmi Aralığı</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategoriler Bolumu -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Sürüş Kategorileri</h2>
+            <p class="section-subtitle">Kategorilere tıklayarak ilgili Yamaha ailesini doğrudan filtreleyebilirsiniz.</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <a href="urunler.html?kategori=Supersport" class="category-card">
+            <span class="category-tag">5 MODEL</span>
+            <h3>Supersport</h3>
+            <p>YZF-R1'den R125'e</p>
+          </a>
+          <a href="urunler.html?kategori=Hyper%20Naked" class="category-card">
+            <span class="category-tag">5 MODEL</span>
+            <h3>Hyper Naked</h3>
+            <p>MT Serisi Tork Ailesi</p>
+          </a>
+          <a href="urunler.html?kategori=Sport%20Touring" class="category-card">
+            <span class="category-tag">4 MODEL</span>
+            <h3>Sport Touring</h3>
+            <p>Tracer &amp; NIKEN GT</p>
+          </a>
+          <a href="urunler.html?kategori=Heritage" class="category-card">
+            <span class="category-tag">2 MODEL</span>
+            <h3>Heritage</h3>
+            <p>XSR900 GP &amp; XSR700</p>
+          </a>
+          <a href="urunler.html?kategori=Adventure" class="category-card">
+            <span class="category-tag">1 MODEL</span>
+            <h3>Adventure</h3>
+            <p>Tenere 700 World Raid</p>
+          </a>
+          <a href="urunler.html?kategori=Street" class="category-card">
+            <span class="category-tag">1 MODEL</span>
+            <h3>Street</h3>
+            <p>FZ-S FI Ekonomik</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- One Cikan Modeller -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Öne Çıkan Motor Modelleri</h2>
+            <p class="section-subtitle">Her segmentten seçilmiş popüler Yamaha modelleri. Detaylar için <strong>Keşfet</strong> butonuna tıklayın.</p>
+          </div>
+          <a href="urunler.html" class="btn btn-outline btn-sm">Tüm 18 Modeli Gör →</a>
+        </div>
+
+        <div class="motor-grid" id="featured-motors"></div>
+      </div>
+    </section>
+
+    <!-- Etkilesimli Model Onerici -->
+    <section class="section section-alt" id="model-onerici">
+      <div class="container">
+        <div class="finder-box">
+          <div class="finder-controls">
+            <span class="category-tag" style="align-self:flex-start; margin-bottom:0;">ETKİLEŞİMLİ ARAÇ</span>
+            <h2 class="section-title">Ehliyetine Göre Yamaha Önerici</h2>
+            <p style="color:var(--text-muted);">
+              Mevcut motosiklet ehliyet sınıfınızı ve sürüş tarzınızı seçin; size en uygun Yamaha modellerini anında listeleyelim.
+            </p>
+
+            <div class="finder-row">
+              <div>
+                <label for="finder-license" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Ehliyet Sınıfı</label>
+                <select id="finder-license" class="form-control">
+                  <option value="A1">A1 (125 cc'ye kadar)</option>
+                  <option value="A2" selected>A2 (Orta sınıf / 35 kW)</option>
+                  <option value="A">A (Sınırsız motor hacmi)</option>
+                </select>
+              </div>
+              <div>
+                <label for="finder-style" style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Sürüş Kategorisi</label>
+                <select id="finder-style" class="form-control">
+                  <option value="hepsi">Tüm Kategoriler</option>
+                  <option value="Supersport">Supersport</option>
+                  <option value="Hyper Naked">Hyper Naked</option>
+                  <option value="Sport Touring">Sport Touring</option>
+                  <option value="Heritage">Heritage</option>
+                  <option value="Adventure">Adventure</option>
+                  <option value="Street">Street</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="finder-btn" style="align-self:flex-start;">Uygun Modelleri Öner</button>
+          </div>
+
+          <div class="finder-result" id="finder-result" aria-live="polite">
+            <strong>Kişisel Model Öneriniz Burada Görünecek</strong>
+            <p style="color:var(--text-muted); font-size:0.92rem;">
+              Ehliyet sınıfınızı ve kategorinizi seçip <strong>Uygun Modelleri Öner</strong> butonuna tıklayın.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom:12px;">
+            <img src="images/logo.svg" alt="Yamaha Motor Vitrin logosu">
+            <div class="brand-text">
+              <strong style="color:#fff;">YAMAHA</strong>
+              <span>Motor Türkiye Vitrini</span>
+            </div>
+          </a>
+          <p style="color:#a9b2c1; font-size:0.9rem;">
+            "Revs your Heart" — Supersport, Hyper Naked, Heritage, Sport Touring, Adventure ve Street kategorilerinde 18 Yamaha motosiklet modelini inceleyin, karşılaştırın ve test sürüşü planlayın.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sayfalar</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="urunler.html">Tüm Modeller (18)</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda &amp; Kando</a></li>
+            <li><a href="iletisim.html">İletişim &amp; Test Sürüşü</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kategoriler</h4>
+          <ul>
+            <li><a href="urunler.html?kategori=Supersport">Supersport (YZF Serisi)</a></li>
+            <li><a href="urunler.html?kategori=Hyper%20Naked">Hyper Naked (MT Serisi)</a></li>
+            <li><a href="urunler.html?kategori=Sport%20Touring">Sport Touring (Tracer &amp; Niken)</a></li>
+            <li><a href="urunler.html?kategori=Adventure">Adventure (Tenere 700)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Yamaha Motor Türkiye Vitrini — MBLP213 Web Programlama Projesi</span>
+        <span>Eğitim amaçlı demo uygulamadır; fiyatlar temsilidir.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Overlay, Garajim Cekmecesi ve Model Detay Modali -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="garage-drawer" id="garage-drawer" aria-label="Garaj listesi">
+    <div class="drawer-header">
+      <h3>Garajım (Karşılaştırma)</h3>
+      <button type="button" class="close-btn" id="garage-close-btn" aria-label="Garajı kapat">×</button>
+    </div>
+    <div class="drawer-body" id="garage-items"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; font-size:1.05rem;">
+        <span>Toplam Tahmini Değer:</span>
+        <strong id="garage-total">0 ₺</strong>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn btn-outline btn-sm" id="garage-clear-btn" style="flex:1;">Temizle</button>
+        <button type="button" class="btn btn-primary btn-sm" id="garage-test-btn" style="flex:2;">Test Sürüşü İste</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal" id="motor-modal" role="dialog" aria-modal="true" aria-label="Model detay penceresi">
+    <div class="modal-header">
+      <h3>Model Özellikleri</h3>
+      <button type="button" class="close-btn" id="modal-close-btn" aria-label="Pencereyi kapat">×</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>

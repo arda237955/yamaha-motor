@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yamaha Motor Türkiye iletişim bilgileri, Ataşehir konum haritası ve JavaScript doğrulamalı test sürüşü / bilgi talep formu.">
+  <title>İletişim &amp; Test Sürüşü | Yamaha Motor Türkiye</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Yamaha Motor Vitrin logosu">
+        <div class="brand-text">
+          <strong>YAMAHA</strong>
+          <span>Motor Türkiye Vitrini</span>
+        </div>
+      </a>
+
+      <nav aria-label="Ana gezinme menüsü">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="urunler.html">Modeller (18)</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html" class="active" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Tema değiştir">☀️ Aydınlık</button>
+        <button type="button" class="icon-btn" id="garage-open-btn" aria-label="Garaj listesini aç">
+          🏍️ Garajım <span class="badge-count" id="garage-count">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>İletişim &amp; Test Sürüşü Talebi</h1>
+        <p>
+          İlgilendiğiniz Yamaha modeli hakkında bilgi almak veya test sürüşü planlamak için formu doldurun. Tüm alanlar gönderim öncesinde JavaScript ile doğrulanır.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <!-- Form Karti -->
+        <div class="form-card">
+          <h2 style="margin-bottom:18px;">Bilgi &amp; Test Sürüşü Formu</h2>
+
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="fullname">Ad Soyad *</label>
+              <input type="text" id="fullname" name="fullname" class="form-control" placeholder="Örn: Ahmet Yılmaz" required>
+              <span class="error-msg" id="err-fullname"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-posta Adresi *</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="ornek@eposta.com" required>
+              <span class="error-msg" id="err-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Cep Telefonu *</label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="05551234567" required>
+              <span class="error-msg" id="err-phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="model-select">İlgilendiğiniz Model / Konu *</label>
+              <select id="model-select" name="model" class="form-control" required>
+                <option value="">-- Model veya Konu Seçiniz --</option>
+                <option value="Genel Bilgi / Bayi Destek">Genel Bilgi / Bayi Destek</option>
+              </select>
+              <span class="error-msg" id="err-model"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mesajınız (En az 15 karakter) *</label>
+              <textarea id="message" name="message" rows="4" class="form-control" placeholder="Test sürüşü için uygun gününüzü veya model hakkındaki sorunuzu yazın..." required></textarea>
+              <span class="error-msg" id="err-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-row">
+                <input type="checkbox" id="kvkk" name="kvkk">
+                <span>Bu formun eğitim amaçlı demo bir uygulama olduğunu ve kayıtların yalnızca kendi tarayıcımda (localStorage) saklandığını onaylıyorum. *</span>
+              </label>
+              <span class="error-msg" id="err-kvkk"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Talebi Gönder</button>
+
+            <div class="form-feedback" id="form-feedback" role="alert"></div>
+          </form>
+        </div>
+
+        <!-- Sag Sutun: Adres, Harita ve Kayitli Talepler -->
+        <aside>
+          <div class="info-card" style="margin-bottom:20px;">
+            <h3>Yamaha Motor Türkiye (Demo)</h3>
+            <p style="margin-bottom:8px;"><strong>Adres:</strong> Küçükbakkalköy, Ayşe Hatun Çeşme Sk. No:8, 34750 Ataşehir / İstanbul</p>
+            <p style="margin-bottom:8px;"><strong>Telefon:</strong> +90 (212) 000 00 00</p>
+            <p style="margin-bottom:8px;"><strong>E-posta:</strong> <a href="mailto:motor.info@yamaha.com" style="color:var(--yamaha-red);">motor.info@yamaha.com</a></p>
+            <p><strong>Resmî Web:</strong> <a href="https://www.yamaha-motor.eu/tr/tr/home/" target="_blank" rel="noopener noreferrer" style="color:var(--yamaha-red);">yamaha-motor.eu/tr</a></p>
+
+            <iframe
+              class="map-frame"
+              title="Yamaha Motor Türkiye Ataşehir Konum Haritası"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=K%C3%BC%C3%A7%C3%BCkbakkalk%C3%B6y%2C+Ay%C5%9Fe+Hatun+%C3%87e%C5%9Fme+Sk.+No%3A8%2C+34750+Ata%C5%9Fehir%2FIstanbul&output=embed">
+            </iframe>
+          </div>
+
+          <div class="info-card">
+            <h3>Son Gönderilen Talepler</h3>
+            <p style="font-size:0.85rem; margin-bottom:12px;">
+              Gönderdiğiniz talepler <code>localStorage</code> ile saklanır; sayfa yenilense de kaybolmaz.
+            </p>
+            <div class="saved-requests" id="saved-requests-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom:12px;">
+            <img src="images/logo.svg" alt="Yamaha Motor Vitrin logosu">
+            <div class="brand-text">
+              <strong style="color:#fff;">YAMAHA</strong>
+              <span>Motor Türkiye Vitrini</span>
+            </div>
+          </a>
+          <p style="color:#a9b2c1; font-size:0.9rem;">
+            "Revs your Heart" — Supersport, Hyper Naked, Heritage, Sport Touring, Adventure ve Street kategorilerinde 18 Yamaha motosiklet modelini inceleyin, karşılaştırın ve test sürüşü planlayın.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sayfalar</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="urunler.html">Tüm Modeller (18)</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda &amp; Kando</a></li>
+            <li><a href="iletisim.html">İletişim &amp; Test Sürüşü</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kategoriler</h4>
+          <ul>
+            <li><a href="urunler.html?kategori=Supersport">Supersport (YZF Serisi)</a></li>
+            <li><a href="urunler.html?kategori=Hyper%20Naked">Hyper Naked (MT Serisi)</a></li>
+            <li><a href="urunler.html?kategori=Sport%20Touring">Sport Touring (Tracer &amp; Niken)</a></li>
+            <li><a href="urunler.html?kategori=Adventure">Adventure (Tenere 700)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Yamaha Motor Türkiye Vitrini — MBLP213 Web Programlama Projesi</span>
+        <span>Eğitim amaçlı demo uygulamadır; fiyatlar temsilidir.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Overlay, Garajim Cekmecesi ve Model Detay Modali -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="garage-drawer" id="garage-drawer" aria-label="Garaj listesi">
+    <div class="drawer-header">
+      <h3>Garajım (Karşılaştırma)</h3>
+      <button type="button" class="close-btn" id="garage-close-btn" aria-label="Garajı kapat">×</button>
+    </div>
+    <div class="drawer-body" id="garage-items"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; font-size:1.05rem;">
+        <span>Toplam Tahmini Değer:</span>
+        <strong id="garage-total">0 ₺</strong>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn btn-outline btn-sm" id="garage-clear-btn" style="flex:1;">Temizle</button>
+        <button type="button" class="btn btn-primary btn-sm" id="garage-test-btn" style="flex:2;">Test Sürüşü İste</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal" id="motor-modal" role="dialog" aria-modal="true" aria-label="Model detay penceresi">
+    <div class="modal-header">
+      <h3>Model Özellikleri</h3>
+      <button type="button" class="close-btn" id="modal-close-btn" aria-label="Pencereyi kapat">×</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
